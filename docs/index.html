@@ -310,6 +310,36 @@ body,.intro,.letter p,.hint,.eyebrow,.page-no,.footer,.music-dock{font-family:'N
 .star{color:#fff4d5!important;text-shadow:0 0 8px #fff,0 0 18px #a9dcff,0 0 27px #75baff!important;will-change:transform,opacity;animation-name:starfall,starwink!important;animation-duration:var(--star-speed,13s),2.4s!important;animation-timing-function:linear,ease-in-out!important;animation-iteration-count:infinite,infinite!important}
 @keyframes starfall{0%{transform:translate3d(0,-4vh,0) rotate(0);opacity:0}8%{opacity:1}92%{opacity:.9}100%{transform:translate3d(var(--star-drift,22px),110vh,0) rotate(300deg);opacity:0}}
 @keyframes starwink{0%,100%{filter:brightness(.7);text-shadow:0 0 5px #fff,0 0 12px #9ddcff}50%{filter:brightness(1.8);text-shadow:0 0 12px #fff,0 0 25px #a9eaff}}
+
+/* Final visibility correction: cursor rule must come AFTER the base #starCursor rule. */
+@media (hover:hover) and (pointer:fine){
+ html,body,body *{cursor:none!important}
+ #starCursor{display:grid!important;opacity:1!important}
+}
+#starCursor{
+ display:none;position:fixed!important;left:0!important;top:0!important;
+ z-index:2147483647!important;pointer-events:none!important;
+ width:52px!important;height:52px!important;place-items:center!important;
+ color:#fff9dc!important;font:46px/1 Georgia,serif!important;
+ text-shadow:0 0 5px #fff,0 0 13px #fff,0 0 26px #9cddff,0 0 42px #65baff!important;
+ filter:drop-shadow(0 0 9px #b7e7ff)!important;will-change:transform;
+}
+@media (hover:hover) and (pointer:fine){#starCursor{display:grid!important}}
+.fairytale-sky{z-index:1!important}
+.fairytale-sky:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 18% 38%,#a8dfff12,transparent 34%),radial-gradient(ellipse at 82% 72%,#9b8cff10,transparent 38%);
+}
+.moon{width:clamp(82px,10vw,132px)!important;box-shadow:0 0 24px #e4f6ffdd,0 0 75px #8fcaffaa,0 0 145px #6bb5ff66!important}
+.fairy{transform-origin:center;filter:drop-shadow(0 0 10px #b8e8ff) drop-shadow(0 0 22px #7ccaff)!important;z-index:5!important}
+.fairy-body{font-size:30px!important;color:#fff!important;text-shadow:0 0 10px #fff,0 0 25px #a8e4ff,0 0 42px #74c4ff!important}
+.fairy-wings{width:38px!important;height:20px!important;border-width:1.5px!important;background:#d8f4ff88!important;box-shadow:0 0 18px #c4edff,0 0 32px #7acaff!important}
+.fairy-wings:after{width:32px!important;height:18px!important;background:#d8f4ff77!important}
+.fairy-trail{width:105px!important;height:60px!important;border-bottom:2px dotted #d8f3ffcc!important;filter:drop-shadow(0 0 7px #8fd7ff)}
+.snowfall{z-index:3!important;overflow:hidden!important}
+.snowflake{color:#fff!important;text-shadow:0 0 8px #fff,0 0 17px #c5edff,0 0 28px #77c5ff!important;opacity:.95!important}
+.stars{z-index:2!important}
+.star{color:#fff8d9!important;text-shadow:0 0 9px #fff,0 0 20px #a8e3ff,0 0 32px #7bbfff!important}
 </style></head><body><div id="starCursor" aria-hidden="true">✦</div><div class="fairytale-sky" aria-hidden="true">
   <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
   <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
