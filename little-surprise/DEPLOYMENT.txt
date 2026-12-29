@@ -1,0 +1,1 @@
+GitHub Pages deployment trigger. The site is published from this directory by the GitHub Actions workflow.
