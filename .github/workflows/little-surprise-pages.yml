@@ -2,7 +2,7 @@ name: Deploy little surprise
 on:
   push:
     paths:
-      - "little-surprise/**"
+      - "docs/**"
       - ".github/workflows/little-surprise-pages.yml"
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./little-surprise"
+          path: "./docs"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
