@@ -140,6 +140,41 @@ body{background:radial-gradient(ellipse at 50% 5%,#142b4d 0%,#0b1930 34%,#050d1d
 .letter{box-shadow:0 28px 100px #000d,0 0 60px #75baff22,inset 0 0 55px #d9efff08!important}
 @media(max-width:600px){.moon{top:5vh;right:8vw;width:66px}.moon-halo{top:2vh;right:3vw;width:120px}.moon-glint{top:5vh;right:7vw}.distant-castle{right:-30px;bottom:7vh;transform:scale(.72);transform-origin:bottom right}.fairy-one{left:5%;top:28%}.fairy-two{right:7%;top:63%}.night-forest{height:85px}}
 
+
+/* FINAL OVERRIDE: themes are assigned to BODY by showPage(), so override them directly */
+html,body{min-height:100%;background:#020611!important}
+body,body.theme-rose,body.theme-ice,body.theme-dawn,body.theme-gold,body.theme-final{
+ background:
+ radial-gradient(ellipse at 78% 15%,rgba(94,145,205,.20),transparent 29%),
+ radial-gradient(ellipse at 18% 72%,rgba(42,95,155,.16),transparent 34%),
+ radial-gradient(ellipse at 50% -10%,#18345a 0%,#0b1b34 37%,#050d1d 70%,#02050d 100%) fixed!important;
+ color:#edf6ff!important;
+}
+body:before{background:radial-gradient(ellipse at 78% 18%,#b6dcff18,transparent 30%),radial-gradient(ellipse at 15% 70%,#5b9de51c,transparent 35%)!important;opacity:1!important}
+body.theme-ice .letter,body.theme-rose .letter,body.theme-dawn .letter,body.theme-gold .letter,body.theme-final .letter,.letter{
+ background:linear-gradient(145deg,rgba(18,34,57,.96),rgba(5,14,29,.96))!important;
+ border:1px solid rgba(169,211,255,.48)!important;
+ color:#eaf5ff!important;
+ box-shadow:0 24px 90px #000c,0 0 42px #72baff24,inset 0 1px #d8edff18!important;
+}
+body.theme-ice .letter h2,body.theme-rose .letter h2,body.theme-dawn .letter h2,body.theme-gold .letter h2,body.theme-final .letter h2,.letter h2{color:#eff8ff!important}
+body.theme-ice .letter p,body.theme-rose .letter p,body.theme-dawn .letter p,body.theme-gold .letter p,body.theme-final .letter p,.letter p{color:#c8d9ed!important}
+.fairytale-sky{z-index:0!important}
+.stars{z-index:1!important}
+.snowfall{z-index:2!important}
+.wrap{z-index:4!important}
+.moon{z-index:1}
+.distant-castle{opacity:.82!important;filter:drop-shadow(0 0 24px #6fbaff88)!important}
+.fairy{width:46px;height:64px;z-index:5!important;filter:drop-shadow(0 0 12px #a8e2ff)!important}
+.fairy-body{position:absolute;left:18px;top:19px;font-size:0;width:9px;height:20px;border-radius:50% 50% 40% 40%;background:linear-gradient(#fff,#a9ddff);box-shadow:0 0 13px #dff7ff,0 0 28px #83ceff}
+.fairy-body:before{content:"";position:absolute;left:0;top:-10px;width:9px;height:9px;border-radius:50%;background:#fff2d9;box-shadow:0 0 9px #fff}
+.fairy-body:after{content:"";position:absolute;left:-7px;top:6px;width:23px;height:17px;border-radius:50%;border-bottom:2px solid #e8f7ff;transform:rotate(-22deg)}
+.fairy-wings{left:1px!important;top:17px!important;width:19px!important;height:27px!important;border-radius:90% 10% 90% 10%!important;background:linear-gradient(135deg,#e8f8ff99,#7bcaff22)!important;transform:rotate(-28deg)!important;box-shadow:0 0 13px #a5dcff!important}
+.fairy-wings:after{left:23px!important;top:0!important;width:19px!important;height:27px!important;border-radius:10% 90% 10% 90%!important;background:linear-gradient(135deg,#e8f8ff99,#7bcaff22)!important;transform:rotate(28deg)!important}
+.fairy-trail{left:20px!important;top:42px!important;width:110px!important;height:70px!important;border-bottom:2px dotted #b9e7ff!important;filter:drop-shadow(0 0 5px #7bcaff)}
+.fairy-one{top:37%;left:12%}.fairy-two{top:63%;right:15%;transform:scale(.8);animation-delay:-7s}
+@media(max-width:600px){.fairy-one{top:30%;left:6%}.fairy-two{top:66%;right:8%}.distant-castle{opacity:.55!important}}
+
 </style></head><body><div class="fairytale-sky" aria-hidden="true">
   <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
   <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
