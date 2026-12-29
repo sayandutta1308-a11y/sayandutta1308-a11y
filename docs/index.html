@@ -107,7 +107,47 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 @media(max-width:520px){.wrap{padding-top:42px}.hero{font-size:clamp(39px,11vw,56px)}.letter{padding:34px 25px;border-radius:4px 17px 4px 17px!important}.letter:before{inset:7px}.letter p{line-height:1.85}.music-dock{right:10px;bottom:10px}.screen{min-height:76svh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
-</style></head><body><div class="stars" id="stars"></div><div class="snowfall" id="snowfall" aria-hidden="true"></div><div class="music-dock" id="musicDock"><div class="music-title" id="musicStatus">♫ A little music for our story</div><button id="musicButton" aria-hidden="true">Play</button><audio id="musicAudio" preload="auto" loop><source src="./Om%20Shanti%20Om%20Climax%20Tune%20%5BmsXBHz_cXFI%5D.mp3" type="audio/mpeg"></audio></div><main class="wrap">
+
+/* A visible enchanted-night scene: moon, fairy lights, distant castle and forest */
+html,body{background:#030712!important}
+body{background:radial-gradient(ellipse at 50% 5%,#142b4d 0%,#0b1930 34%,#050d1d 68%,#02050d 100%)!important}
+.fairytale-sky{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.wrap{z-index:4}
+.stars{z-index:2}
+.snowfall{z-index:3}
+.moon-halo{position:absolute;top:5.5vh;right:clamp(34px,12vw,190px);width:clamp(130px,19vw,245px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8efff26 0%,#a8d9ff18 38%,transparent 70%);filter:blur(7px);animation:moon-breathe 7s ease-in-out infinite alternate}
+.moon{position:absolute;top:9vh;right:clamp(58px,15vw,230px);width:clamp(68px,9vw,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#e6f5ff 38%,#b4d7f4 75%,#7da9d0 100%);box-shadow:0 0 18px #d8f1ffbb,0 0 55px #8fcaff88,0 0 110px #6bb5ff44;opacity:.94}
+.moon:after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:#10213d;left:30%;top:-13%;box-shadow:-8px 8px 20px #12233b55}
+.moon-glint{position:absolute;top:10vh;right:clamp(48px,14vw,215px);color:#e7f6ff;font-size:22px;text-shadow:0 0 18px #9ed5ff;animation:glint 3.5s ease-in-out infinite}
+@keyframes moon-breathe{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
+@keyframes glint{0%,100%{opacity:.25;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+.distant-castle{position:absolute;right:7%;bottom:8vh;width:230px;height:165px;opacity:.48;filter:drop-shadow(0 0 20px #75baff55)}
+.distant-castle:before{content:"";position:absolute;left:48px;bottom:0;width:132px;height:105px;background:linear-gradient(90deg,#0b1930,#203a5b 50%,#0a172b);clip-path:polygon(0 100%,0 30%,13% 30%,13% 12%,24% 0,35% 12%,35% 30%,65% 30%,65% 12%,76% 0,87% 12%,87% 30%,100% 30%,100% 100%)}
+.distant-castle i,.distant-castle b,.distant-castle em{position:absolute;bottom:0;width:43px;height:135px;background:linear-gradient(90deg,#0b1830,#294768,#0a172b);clip-path:polygon(0 100%,0 22%,18% 22%,50% 0,82% 22%,100% 22%,100% 100%)}
+.distant-castle i{left:20px;height:125px}.distant-castle b{right:18px;height:145px}.distant-castle em{left:94px;height:160px;width:48px}
+.distant-castle span{position:absolute;left:108px;bottom:18px;width:18px;height:36px;border-radius:10px 10px 0 0;background:#b9e5ff;box-shadow:0 0 14px #8bcfff,0 0 28px #5aaeff}
+.night-forest{position:absolute;left:0;right:0;bottom:-2px;height:clamp(75px,15vh,150px);opacity:.78;background:linear-gradient(0deg,#020711 0%,#061226 58%,transparent 100%);clip-path:polygon(0 42%,4% 20%,8% 53%,12% 8%,17% 58%,21% 25%,26% 60%,31% 12%,37% 56%,43% 18%,49% 60%,55% 7%,61% 56%,67% 19%,73% 60%,79% 9%,84% 55%,90% 17%,95% 54%,100% 22%,100% 100%,0 100%)}
+.fairy{position:absolute;z-index:2;color:#e8f7ff;filter:drop-shadow(0 0 8px #9cddff);animation:fairy-flight 13s ease-in-out infinite}
+.fairy-one{top:34%;left:13%}.fairy-two{top:58%;right:17%;animation-duration:17s;animation-delay:-6s}
+.fairy-body{font-size:20px;text-shadow:0 0 9px #fff,0 0 24px #7bcaff}
+.fairy-wings{position:absolute;left:-9px;top:1px;width:27px;height:13px;border-radius:100% 0 100% 0;border:1px solid #d9f4ff;background:#b7e5ff55;transform:rotate(-24deg);box-shadow:0 0 12px #a5dcff}
+.fairy-wings:after{content:"";position:absolute;left:10px;top:4px;width:23px;height:12px;border-radius:0 100% 0 100%;border:1px solid #d9f4ff;background:#b7e5ff44;transform:rotate(30deg)}
+.fairy-trail{position:absolute;left:8px;top:22px;width:75px;height:45px;border-bottom:1px dotted #b9e7ff99;border-radius:50%;transform:rotate(25deg)}
+@keyframes fairy-flight{0%,100%{transform:translate(0,0) rotate(-8deg);opacity:.55}25%{transform:translate(35px,-22px) rotate(12deg);opacity:1}60%{transform:translate(80px,12px) rotate(-5deg);opacity:.8}85%{transform:translate(25px,25px) rotate(10deg);opacity:1}}
+.hero{position:relative;text-shadow:0 0 16px #9bd2ff88,0 0 42px #4a9eff55,0 10px 55px #000!important}
+#home .eyebrow{background:#0d203b99;border-color:#b9dcff66;box-shadow:0 0 22px #7bbfff22}
+.hint{display:inline-block;padding:10px 17px;border:1px solid #a8d8ff55;border-radius:30px;background:#09172a99;box-shadow:0 0 24px #7bbfff22}
+.letter{box-shadow:0 28px 100px #000d,0 0 60px #75baff22,inset 0 0 55px #d9efff08!important}
+@media(max-width:600px){.moon{top:5vh;right:8vw;width:66px}.moon-halo{top:2vh;right:3vw;width:120px}.moon-glint{top:5vh;right:7vw}.distant-castle{right:-30px;bottom:7vh;transform:scale(.72);transform-origin:bottom right}.fairy-one{left:5%;top:28%}.fairy-two{right:7%;top:63%}.night-forest{height:85px}}
+
+</style></head><body><div class="fairytale-sky" aria-hidden="true">
+  <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
+  <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
+  <div class="fairy fairy-two"><span class="fairy-wings"></span><span class="fairy-body">✧</span></div>
+  <div class="distant-castle"><i></i><b></b><em></em><span></span></div>
+  <div class="night-forest"></div>
+</div>
+<div class="stars" id="stars"></div><div class="snowfall" id="snowfall" aria-hidden="true"></div><div class="music-dock" id="musicDock"><div class="music-title" id="musicStatus">♫ A little music for our story</div><button id="musicButton" aria-hidden="true">Play</button><audio id="musicAudio" preload="auto" loop><source src="./Om%20Shanti%20Om%20Climax%20Tune%20%5BmsXBHz_cXFI%5D.mp3" type="audio/mpeg"></audio></div><main class="wrap">
 <section id="home" class="screen"><div><div class="eyebrow">A little universe, made just for you</div><h1 class="hero">Some feelings<br>deserve their own stars.</h1><p class="intro">Tonight, let the world grow quiet for a little while. I made this tiny universe for you — a few words I should say more often, a handful of memories I never want to lose, and one little secret waiting beneath the stars. Take your time, my favourite person. ✨</p><div id="giftArea"><div class="gift-wrap" id="gift" role="button" tabindex="0" aria-label="Open the first gift"><div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon"></div><div class="bow"></div></div></div><div class="hint">A little magic is waiting inside</div></div></div></section>
 <section id="page1" class="screen hidden"><article class="letter"><div class="eyebrow">A note from the quiet stars · 01</div><h2>You made the ordinary glow.</h2><p>Somehow, in the middle of all the ordinary days, you became one of my favourite parts of life. The conversations, the silly laughs, the quiet comfort, and the way a difficult day feels a little lighter when I get to share it with you.</p><p>I hope you know how much warmth you have brought into my world, even in moments when I forgot to say it out loud. You have a way of making little things feel like something worth remembering.</p><p class="signature">A little piece of my heart, just for you. ♡</p><div class="actions"><button class="btn dark next" data-page="page2">Follow the falling stars →</button></div><div class="page-no">ONE LITTLE THOUGHT · 01 / 05</div></article></section>
 <section id="page2" class="screen hidden"><article class="letter"><div class="eyebrow">A winter letter · 02</div><h2>For every time you stayed.</h2><p>Thank you for being beside me through the uncertain chapters, the growing pains, the small wins and the days that asked a little too much of us. Thank you for your patience, your care, and for believing in me when I was still figuring things out.</p><p>I may not have shown my gratitude as often as I should have. But please never mistake my silence for not noticing. I notice. I remember. And I am so, so grateful for you.</p><p class="signature">You have been my warmth on the coldest days. ❄</p><div class="actions"><button class="btn dark next" data-page="page3">Let the next little light find you →</button></div><div class="page-no">A WINTER THOUGHT · 02 / 05</div></article></section>
