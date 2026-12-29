@@ -272,6 +272,44 @@ body,.intro,.letter p,.hint,.eyebrow,.page-no,.footer,.music-dock{font-family:'N
 .hero,.letter h2,.letter .signature,.photo-caption{font-family:'Cookie','Parisienne','Brush Script MT',cursive!important;font-weight:400!important}
 .hero{letter-spacing:.01em!important}
 .letter h2{letter-spacing:.005em!important}
+
+/* FINAL FAIRYTALE POLISH: fine flowing script, visible wand cursor, layered snowfall */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Nunito:wght@400;500;600;700&display=swap');
+.hero,.letter h2,.letter .signature,.photo-caption{
+ font-family:'Allura','Parisienne','Brush Script MT',cursive!important;
+ font-weight:400!important;
+ text-shadow:0 0 10px #d8eeff88,0 0 25px #9dcfff55!important;
+}
+.hero{font-size:clamp(68px,10vw,112px)!important;line-height:1.02!important;letter-spacing:0!important}
+.letter h2{font-size:clamp(52px,7vw,76px)!important;line-height:1.04!important;letter-spacing:0!important}
+.letter .signature,.photo-caption{font-size:clamp(36px,5vw,48px)!important;font-weight:400!important}
+.letter p,.intro{font-weight:400!important}
+
+/* The pointer is a bright four-point fairy star, with a visible halo */
+@media (hover:hover) and (pointer:fine){
+ html,body,body *{cursor:none!important}
+ #starCursor{display:grid!important}
+}
+#starCursor{
+ display:none;position:fixed;left:0;top:0;z-index:2147483647;
+ width:42px;height:42px;place-items:center;pointer-events:none;
+ color:#fffbe7;font:38px/1 Georgia,serif;
+ text-shadow:0 0 3px #fff,0 0 9px #fff,0 0 18px #9de4ff,0 0 30px #7bbcff;
+ filter:drop-shadow(0 0 7px #a8e6ff);
+ transform:translate3d(-100px,-100px,0);opacity:0;transition:opacity .12s ease;
+}
+#starCursor::before{content:"✧";position:absolute;font-size:48px;color:#bceaff;opacity:.75;transform:rotate(22deg)}
+#starCursor::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px #c7edff}
+.star-trail{position:fixed;z-index:2147483646;pointer-events:none;color:#fff7d6;font-size:15px;animation:starTrail .95s ease-out forwards;text-shadow:0 0 7px #fff,0 0 16px #8bd8ff}
+@keyframes starTrail{0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-95px) scale(.1) rotate(130deg)}}
+
+/* Snow drifts in several sizes and speeds; stars fall independently and twinkle */
+.snowfall{z-index:3!important;pointer-events:none!important}
+.snowflake{color:#f5fbff!important;text-shadow:0 0 7px #fff,0 0 15px #b8e5ff,0 0 25px #8ccfff!important;opacity:.95!important;will-change:transform}
+.stars{z-index:2!important;pointer-events:none!important}
+.star{color:#fff4d5!important;text-shadow:0 0 8px #fff,0 0 18px #a9dcff,0 0 27px #75baff!important;will-change:transform,opacity;animation-name:starfall,starwink!important;animation-duration:var(--star-speed,13s),2.4s!important;animation-timing-function:linear,ease-in-out!important;animation-iteration-count:infinite,infinite!important}
+@keyframes starfall{0%{transform:translate3d(0,-4vh,0) rotate(0);opacity:0}8%{opacity:1}92%{opacity:.9}100%{transform:translate3d(var(--star-drift,22px),110vh,0) rotate(300deg);opacity:0}}
+@keyframes starwink{0%,100%{filter:brightness(.7);text-shadow:0 0 5px #fff,0 0 12px #9ddcff}50%{filter:brightness(1.8);text-shadow:0 0 12px #fff,0 0 25px #a9eaff}}
 </style></head><body><div id="starCursor" aria-hidden="true">✦</div><div class="fairytale-sky" aria-hidden="true">
   <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
   <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
@@ -297,18 +335,19 @@ const starCursor=document.getElementById('starCursor');
 let lastTrail=0;
 document.addEventListener('pointermove',e=>{
  if(!starCursor||e.pointerType==='touch')return;
- starCursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%) rotate('+(e.clientX%30)+'deg)';
+ starCursor.style.opacity='1';
+ starCursor.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%) rotate('+(e.clientX%40)+'deg)';
  const now=performance.now();
- if(now-lastTrail>65){
+ if(now-lastTrail>48){
   lastTrail=now;
-  const trail=document.createElement('span');trail.className='star-trail';trail.textContent=['✧','·','✦'][Math.floor(Math.random()*3)];
+  const trail=document.createElement('span');trail.className='star-trail';trail.textContent=['✧','✦','⋆','·'][Math.floor(Math.random()*4)];
   trail.style.left=e.clientX+'px';trail.style.top=e.clientY+'px';document.body.appendChild(trail);
-  setTimeout(()=>trail.remove(),800);
+  setTimeout(()=>trail.remove(),1000);
  }
 });
 \nconst themes={home:'',page1:'theme-rose',page2:'theme-ice',page3:'theme-dawn',page4:'theme-gold',page5:'theme-final',page6:'theme-rose',page7:'theme-dawn',page8:'theme-final'};
 const snow=document.getElementById('snowfall');for(let i=0;i<78;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*22)+'s';f.style.fontSize=(8+Math.random()*17)+'px';f.style.setProperty('--drift',(Math.random()*100-50)+'px');snow.appendChild(f)}
-const stars=document.getElementById('stars');for(let i=0;i<85;i++){const s=document.createElement('span');s.className='star';s.textContent=['✦','✧','·','❄','♡'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'%';s.style.animationDuration=(8+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*20)+'s';s.style.fontSize=(8+Math.random()*15)+'px';stars.appendChild(s)}
+const stars=document.getElementById('stars');for(let i=0;i<125;i++){const s=document.createElement('span');s.className='star';s.textContent=['✦','✧','·','✧','⋆'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'%';s.style.setProperty('--star-speed',(10+Math.random()*17)+'s');s.style.setProperty('--star-drift',(Math.random()*90-45)+'px');s.style.animationDelay=(-Math.random()*24)+'s';s.style.fontSize=(7+Math.random()*17)+'px';stars.appendChild(s)}
 function sparkle(){for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✨','❄'][i%4];s.style.left='50%';s.style.top='45%';s.style.setProperty('--x',(Math.random()*560-280)+'px');s.style.setProperty('--y',(Math.random()*-520-40)+'px');s.style.color=i%2?'#f4c8a1':'#f4a9c0';document.body.appendChild(s);setTimeout(()=>s.remove(),1600)}}
 function showPage(id,add=true){if(!document.getElementById(id))id='home';document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));const el=document.getElementById(id);el.classList.remove('hidden');document.body.className=themes[id]||'';if(add)history.pushState({page:id},'',id==='home'?location.pathname:'#'+id);window.scrollTo({top:0,behavior:'smooth'});sparkle()}
 function startMusic(){const dock=document.getElementById('musicDock');const audio=document.getElementById('musicAudio');audio.volume=0.8;audio.play().then(()=>{document.getElementById('musicStatus').textContent='♫ Dastaan-E-Om Shanti Om · playing';dock.classList.add('playing')}).catch(()=>{document.getElementById('musicStatus').textContent='♫ Tap to start our music';});}
