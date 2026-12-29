@@ -175,6 +175,48 @@ body.theme-ice .letter p,body.theme-rose .letter p,body.theme-dawn .letter p,bod
 .fairy-one{top:37%;left:12%}.fairy-two{top:63%;right:15%;transform:scale(.8);animation-delay:-7s}
 @media(max-width:600px){.fairy-one{top:30%;left:6%}.fairy-two{top:66%;right:8%}.distant-castle{opacity:.55!important}}
 
+
+/* Final image presentation + keep every message/control inside its card */
+*,*::before,*::after{box-sizing:border-box}
+.screen{width:100%;min-width:0;padding:clamp(14px,3vw,24px) 0}
+.letter{
+ width:min(650px,calc(100vw - 30px))!important;
+ max-width:100%!important;
+ min-width:0!important;
+ height:auto!important;
+ min-height:0;
+ overflow:hidden!important;
+ overflow-wrap:anywhere;
+}
+.letter>*{max-width:100%;min-width:0}
+.letter h2,.letter p,.letter .eyebrow,.letter .page-no{overflow-wrap:break-word;word-break:normal}
+.letter p{width:100%;white-space:normal}
+.actions{width:100%;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.actions .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#keepsake{width:100%;max-width:100%;min-width:0;overflow:hidden}
+#keepsake img{display:block;max-width:100%;height:auto}
+#keepsake .ring{width:min(270px,100%);max-height:300px;object-fit:contain}
+#keepsake .couple-photo{
+ width:min(240px,100%);
+ height:auto;
+ max-height:520px;
+ object-fit:contain;
+ object-position:center;
+ padding:6px;
+ background:linear-gradient(135deg,#e7f5ff,#779cbd);
+ image-rendering:auto;
+ filter:contrast(1.035) saturate(1.06);
+}
+.nested{max-width:100%}
+.nested-base{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .screen{padding:12px 0}
+ .letter{width:calc(100vw - 24px)!important;padding:30px 20px!important}
+ .letter p{font-size:16px;line-height:1.8}
+ .actions .btn{width:auto;max-width:100%;padding:13px 16px}
+ #keepsake .couple-photo{width:min(220px,100%)}
+}
+
 </style></head><body><div class="fairytale-sky" aria-hidden="true">
   <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
   <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
