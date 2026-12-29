@@ -313,7 +313,7 @@ body,.intro,.letter p,.hint,.eyebrow,.page-no,.footer,.music-dock{font-family:'N
 
 /* Final visibility correction: cursor rule must come AFTER the base #starCursor rule. */
 @media (hover:hover) and (pointer:fine){
- html,body,body *{cursor:none!important}
+ html,body,body *{cursor:auto!important}
  #starCursor{display:grid!important;opacity:1!important}
 }
 #starCursor{
@@ -363,19 +363,23 @@ body,.intro,.letter p,.hint,.eyebrow,.page-no,.footer,.music-dock{font-family:'N
 
 const starCursor=document.getElementById('starCursor');
 let lastTrail=0;
-document.addEventListener('pointermove',e=>{
+function moveFairyCursor(e){
  if(!starCursor||e.pointerType==='touch')return;
+ starCursor.style.display='grid';
  starCursor.style.opacity='1';
  starCursor.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%) rotate('+(e.clientX%40)+'deg)';
  const now=performance.now();
- if(now-lastTrail>48){
+ if(now-lastTrail>65){
   lastTrail=now;
-  const trail=document.createElement('span');trail.className='star-trail';trail.textContent=['✧','✦','⋆','·'][Math.floor(Math.random()*4)];
+  const trail=document.createElement('span');trail.className='star-trail';trail.textContent=['✧','✦','⋆'][Math.floor(Math.random()*3)];
   trail.style.left=e.clientX+'px';trail.style.top=e.clientY+'px';document.body.appendChild(trail);
-  setTimeout(()=>trail.remove(),1000);
+  setTimeout(()=>trail.remove(),850);
  }
-});
-\nconst themes={home:'',page1:'theme-rose',page2:'theme-ice',page3:'theme-dawn',page4:'theme-gold',page5:'theme-final',page6:'theme-rose',page7:'theme-dawn',page8:'theme-final'};
+}
+document.addEventListener('pointermove',moveFairyCursor,{passive:true});
+document.addEventListener('mousemove',moveFairyCursor,{passive:true});
+
+const themes={home:'',page1:'theme-rose',page2:'theme-ice',page3:'theme-dawn',page4:'theme-gold',page5:'theme-final',page6:'theme-rose',page7:'theme-dawn',page8:'theme-final'};
 const snow=document.getElementById('snowfall');for(let i=0;i<150;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*22)+'s';f.style.fontSize=(8+Math.random()*17)+'px';f.style.setProperty('--drift',(Math.random()*100-50)+'px');snow.appendChild(f)}
 const stars=document.getElementById('stars');for(let i=0;i<180;i++){const s=document.createElement('span');s.className='star';s.textContent=['✦','✧','·','✧','⋆'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'%';s.style.setProperty('--star-speed',(10+Math.random()*17)+'s');s.style.setProperty('--star-drift',(Math.random()*90-45)+'px');s.style.animationDelay=(-Math.random()*24)+'s';s.style.fontSize=(7+Math.random()*17)+'px';stars.appendChild(s)}
 function sparkle(){for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✨','❄'][i%4];s.style.left='50%';s.style.top='45%';s.style.setProperty('--x',(Math.random()*560-280)+'px');s.style.setProperty('--y',(Math.random()*-520-40)+'px');s.style.color=i%2?'#f4c8a1':'#f4a9c0';document.body.appendChild(s);setTimeout(()=>s.remove(),1600)}}
