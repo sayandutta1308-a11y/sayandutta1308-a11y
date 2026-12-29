@@ -234,6 +234,31 @@ body,.intro,.letter p,.hint,.eyebrow,.page-no,.footer,.music-dock{font-family:'N
 .music-title{font-family:'Nunito',sans-serif!important;font-weight:800!important}
 @media(max-width:520px){.hero{font-size:clamp(40px,10.5vw,58px)!important}.letter h2{font-size:clamp(30px,8vw,42px)!important}}
 
+
+/* Script-lettering direction inspired by the supplied Disney-style reference */
+@import url('https://fonts.googleapis.com/css2?family=Cookie&family=Nunito:wght@400;500;600;700;800&display=swap');
+.hero,.letter h2{
+ font-family:'Cookie','Brush Script MT',cursive!important;
+ font-weight:400!important;
+ letter-spacing:.005em!important;
+ line-height:1.12!important;
+}
+.hero{font-size:clamp(64px,10vw,108px)!important}
+.letter h2{font-size:clamp(48px,7vw,70px)!important}
+.letter .signature,.photo-caption{
+ font-family:'Cookie','Brush Script MT',cursive!important;
+ font-size:clamp(32px,4.5vw,42px)!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+.eyebrow,.letter p,.hint,.btn,.page-no,.footer,.music-dock{
+ font-family:'Nunito',sans-serif!important;
+}
+@media(max-width:520px){
+ .hero{font-size:clamp(54px,14vw,76px)!important}
+ .letter h2{font-size:clamp(42px,11vw,56px)!important}
+}
+
 </style></head><body><div class="fairytale-sky" aria-hidden="true">
   <div class="moon-halo"></div><div class="moon"></div><div class="moon-glint">✧</div>
   <div class="fairy fairy-one"><span class="fairy-wings"></span><span class="fairy-body">✦</span><span class="fairy-trail"></span></div>
